@@ -21,3 +21,7 @@ barrier
 *.pcap
 TAGS
 /fs.img.bk
+
+# clangd / editor tooling
+.cache/
+compile_commands.json
