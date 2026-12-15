@@ -10,3 +10,7 @@ _*
 /user/usys.S
 .gdbinit
 TAGS
+
+# clangd / editor tooling
+.cache/
+compile_commands.json
