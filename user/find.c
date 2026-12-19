@@ -19,35 +19,33 @@ main (int argc, char *argv[]) {
 }
 
 void find(char* name, char* curr_dir) {
+    //fprintf(2, "find: %s\n", curr_dir);
     struct dirent de;
     struct stat st;
     char buf[512], *p;
+
+    p = buf;
+
     memset(buf, 0, sizeof(buf));
     int fd; 
 
     // Open self and check self 
     if ((fd = open(curr_dir, O_RDONLY)) < 0) {
-        fprintf(2, "ls: cannot open %s\n", curr_dir);
+        fprintf(2, "find: cannot open %s\n", curr_dir);
         return;
     }
 
     if (fstat(fd, &st) < 0) {
-        fprintf(2, "ls: cannot stat %s\n", curr_dir);
+        fprintf(2, "find: cannot stat %s\n", curr_dir);
         close(fd);
         return;
     }
 
     // Decide file device or dir
     switch (st.type) {
-        case T_DEVICE:
-        case T_FILE:
-            if (!strcmp(de.name, name)) {
-                // print full path 
-                printf("%s/%s", curr_dir, name);
-            }
         case T_DIR:
             if (strlen(curr_dir) + 1 + DIRSIZ + 1 > sizeof buf) {
-                printf("ls: path too long\n");
+                printf("find: path too long\n");
                 return; 
             }
 
@@ -59,17 +57,21 @@ void find(char* name, char* curr_dir) {
                 if (de.inum == 0) {
                     continue;
                 }
-                if (!strcpy(de.name, ".")) {
+                if (!strcmp(de.name, ".")) {
                     continue; 
                 }
-                if (!strcpy(de.name, "..")) {
+                if (!strcmp(de.name, "..")) {
                     continue; 
                 }
                 memmove(p, de.name, DIRSIZ);
                 p[DIRSIZ] = 0; // Create path curr_dir/new_dir 
+                if (!strcmp(name, de.name)) {
+                    printf("%s/%s\n", curr_dir, name);
+                }
                 find(name, buf);
             }
     }
+    close(fd);
 }
 
 

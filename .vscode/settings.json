@@ -1,3 +1,4 @@
 {
-    "pomodoro.workTime": 45
+    "pomodoro.workTime": 45,
+    "clangd.arguments": ["--header-insertion=never"]
 }
